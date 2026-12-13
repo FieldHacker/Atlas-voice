@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+logs/
+*.wav
+.env
+*.env
+.config/
+brain-index.json
+brain-inbox.jsonl

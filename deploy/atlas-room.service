@@ -1,0 +1,16 @@
+# Template: install.sh fills in @USER@ and @DIR@ and installs it as /etc/systemd/system/atlas-room.service.
+[Unit]
+Description=Atlas room voice assistant (wake word + OpenAI Realtime)
+After=network-online.target sound.target
+Wants=network-online.target
+
+[Service]
+User=@USER@
+WorkingDirectory=@DIR@
+EnvironmentFile=@HOME@/.config/atlas/atlas.env
+ExecStart=@DIR@/.venv/bin/python -u main.py
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

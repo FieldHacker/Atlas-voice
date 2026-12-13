@@ -1,0 +1,12 @@
+# Template: argon/install.sh fills in @DIR@ and installs it as a systemd user service.
+[Unit]
+Description=Wake word starts a ChatGPT voice call
+After=pipewire.service wireplumber.service
+
+[Service]
+ExecStart=@DIR@/.venv/bin/python -u @DIR@/argon/argon_call.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target
