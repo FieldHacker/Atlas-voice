@@ -20,7 +20,8 @@ Tested on a Raspberry Pi 5 (8 GB) with 64-bit Raspberry Pi OS (trixie) and an
 EMEET USB speakerphone. A Pi 4 and any USB speakerphone (or a USB mic plus a
 speaker) should work.
 
-1. Flash 64-bit Raspberry Pi OS with Raspberry Pi Imager, turn on SSH, and
+1. Flash 64-bit Raspberry Pi OS (trixie or newer; the pinned packages need
+   Python 3.12+) with Raspberry Pi Imager, turn on SSH, and
    plug in the speakerphone.
 2. Get the code and install it:
 
@@ -28,8 +29,9 @@ speaker) should work.
        cd ~/atlas-voice
        ./install.sh
 
-3. Find your audio device with `.venv/bin/python audio/device.py` and put its
-   index (or part of its name) in `ATLAS_AUDIO_DEVICE`.
+3. Find your audio device with `.venv/bin/python audio/device.py` (it lists
+   the devices, then records 5 seconds and plays them back) and put its index
+   (or part of its name) in `ATLAS_AUDIO_DEVICE`.
 4. Put your OpenAI API key in `~/.config/atlas/atlas.env` (made from
    `atlas.env.example`; see Configuration below for everything else).
 5. Start it and watch the log:
