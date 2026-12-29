@@ -1,5 +1,9 @@
 # Atlas voice
 
+**Build your own room assistant you can interrupt.** Say "Hey Atlas", talk naturally, and talk over it when you've heard enough. The wake word runs on your Pi, so no audio leaves it until you say it.
+
+No Pi? You can still help: the tests need no microphone or API key. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
 A "Hey Atlas" voice assistant for a Raspberry Pi and a USB speakerphone. A local
 wake word opens a full-duplex OpenAI Realtime conversation (`gpt-realtime`,
 voice `cedar`) with barge-in: talk over it and it stops at once. It also has
