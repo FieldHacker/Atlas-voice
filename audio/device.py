@@ -1,5 +1,9 @@
+import os
+
 import sounddevice as sd
-import numpy as np
+
+_setting = os.getenv("ATLAS_AUDIO_DEVICE", "").strip()
+DEVICE = int(_setting) if _setting.isdigit() else (_setting or None)
 
 SAMPLE_RATE = 16000
 CHANNELS = 1
@@ -16,7 +20,8 @@ def record(seconds=5):
         int(seconds * SAMPLE_RATE),
         samplerate=SAMPLE_RATE,
         channels=CHANNELS,
-        dtype="int16"
+        dtype="int16",
+        device=DEVICE,
     )
 
     sd.wait()
@@ -28,7 +33,8 @@ def record(seconds=5):
 def play(audio):
     sd.play(
         audio,
-        samplerate=SAMPLE_RATE
+        samplerate=SAMPLE_RATE,
+        device=DEVICE,
     )
 
     sd.wait()
