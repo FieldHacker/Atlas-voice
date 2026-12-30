@@ -35,7 +35,9 @@ speaker) should work.
 
 3. Find your audio device with `.venv/bin/python audio/device.py` (it lists
    the devices, then records 5 seconds and plays them back) and put its index
-   (or part of its name) in `ATLAS_AUDIO_DEVICE`.
+   (or part of its name) in `ATLAS_AUDIO_DEVICE`. To test a specific device,
+   run `ATLAS_AUDIO_DEVICE=2 .venv/bin/python audio/device.py` with its
+   index. Without a setting, the test uses the system defaults.
 4. Put your OpenAI API key in `~/.config/atlas/atlas.env` (made from
    `atlas.env.example`; see Configuration below for everything else).
 5. Start it and watch the log:
