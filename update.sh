@@ -8,7 +8,23 @@ set -e
 
 cd "$(dirname "$(readlink -f "$0")")"
 
-SETTLE_SECONDS=${ATLAS_UPDATE_SETTLE_SECONDS:-20}
+# systemd loads atlas.env for the service, not for this script. Read the one
+# value needed here: the file also holds the API key, so it is never sourced,
+# exported or printed. As with systemd, the last assignment wins and the value
+# may be quoted. A value already in the environment takes precedence.
+settle_seconds_from_env_file() {
+    local env_file=~/.config/atlas/atlas.env
+    [ -r "$env_file" ] || return 0
+    sed -n -E "s/^[[:space:]]*ATLAS_UPDATE_SETTLE_SECONDS[[:space:]]*=[[:space:]]*[\"']?([^\"']*)[\"']?[[:space:]]*\$/\\1/p" \
+        "$env_file" | sed -E 's/[[:space:]]+$//' | tail -n 1
+}
+SETTLE_SECONDS=${ATLAS_UPDATE_SETTLE_SECONDS:-$(settle_seconds_from_env_file)}
+SETTLE_SECONDS=${SETTLE_SECONDS:-20}
+if ! [[ "$SETTLE_SECONDS" =~ ^[0-9]+$ ]]; then
+    # seq would print nothing, and the health check would pass without waiting.
+    echo "Ignoring ATLAS_UPDATE_SETTLE_SECONDS: it must be a whole number. Using 20."
+    SETTLE_SECONDS=20
+fi
 
 # Loading the wake model can take several seconds on the Pi, so a crash can
 # happen after a short check passes, and a Restart= policy can bring a
