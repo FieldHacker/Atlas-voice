@@ -3,6 +3,14 @@
 #   ./install.sh
 set -e
 DIR=$(cd "$(dirname "$0")" && pwd)
+if ! command -v python3 >/dev/null 2>&1; then
+  echo "Error: Atlas requires Python 3.12 or newer, but python3 was not found." >&2
+  exit 1
+fi
+if ! python3 -c 'import sys; sys.exit(0 if sys.version_info >= (3, 12) else 1)'; then
+  echo "Error: Atlas requires Python 3.12 or newer (found $(python3 -V 2>&1))." >&2
+  exit 1
+fi
 sudo apt-get update
 sudo apt-get install -y python3-venv python3-dev libportaudio2 git
 python3 -m venv "$DIR/.venv"
